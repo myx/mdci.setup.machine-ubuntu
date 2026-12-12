@@ -5,7 +5,7 @@ Maintainer notes for the Ubuntu OS floor. How the packages compose, and the `*` 
 ## This floor guards on `myx.common`, and the FreeBSD one does not
 
 - `Requires:` names `standard/setup.feature-myx.common`, which bootstraps `myx.common` once before this floor. The guard stays for a host where `MYX_COMMON_SKIP_INSTALL` disables that step.
-- `host/install/standard-ubuntu-machine.2.main.txt` opens by testing for the command and exiting with `ERROR: install myx.common first!` when it is absent. That is also the first point in this project where `myx.common` is touched at all. It sits in the last declared step, so everything else in the floor has already run when it fires.
+- `host/install/standard-ubuntu-machine.2.main.txt` opens by testing for the command and exiting with `ERROR: install myx.common first!` when it is absent. That is also the first point in this project where `myx.common` is touched at all, and it sits in the last declared step, so everything else in the floor has already run when it fires.
 - `setup.machine-freebsd` carries no such guard and calls `myx.common` in its own first step. Both floors get `myx.common` from the same package; only the guard differs.
 
 ## This floor is the collection point for other projects' data directories

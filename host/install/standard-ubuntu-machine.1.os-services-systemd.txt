@@ -1,0 +1,18 @@
+#!/bin/sh
+
+OS_SERVICES_PATH="${MDCI_FILES_PATH}/os-services-systemd"
+
+mkdir -p /usr/local/lib/systemd/system
+if [ "${OS_SERVICES_PATH}" ]; then
+	echo "contracts:os-services-systemd: 🔁 syncing files..." >&2
+	rsync -rltOoDi --delete --exclude=README.md --chmod=u=rwX,go=rX --chown=root:root "${OS_SERVICES_PATH}/" "/usr/local/lib/systemd/system/"
+
+	# remove synced services by filename from '/etc/systemd/system/' path
+	find /usr/local/lib/systemd/system -maxdepth 1 -name "*.service" -type f -print0 | xargs -0 -I% -- basename % | xargs -I% -- rm -fv "/etc/systemd/system/%"
+
+	# reload
+	systemctl daemon-reload
+
+	# enable synced services
+	find /usr/local/lib/systemd/system -maxdepth 1 -name "*.service" -type f -print0 | xargs -0 -I'{}' -- systemctl enable '{}'
+fi

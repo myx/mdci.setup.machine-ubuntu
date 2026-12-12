@@ -1,0 +1,44 @@
+Name: setup.machine-ubuntu
+Requires: \
+	standard/setup.feature-myx.common \
+	
+
+Provides: \
+	standard/setup.machine-ubuntu \
+	\
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.0.prepare.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.os-commands.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.trusted-ca.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.os-services-systemd.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.sudoers.d.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.cron.d.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.networking.txt \
+	image-install:exec-update-after:host/install/standard-ubuntu-machine.1.networking.after.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.2.main.txt \
+	\
+	image-install:context-variable:MDCI_FILES_PATH:define:/usr/local/mdci-files \
+	\
+	image-prepare:sync-source-files:**:data/os-commands:os-commands \
+	image-install:deploy-sync-files:os-commands:/usr/local/mdci-files/os-commands \
+	\
+	image-prepare:sync-source-files:**:data/trusted-ca:trusted-ca \
+	image-install:deploy-sync-files:trusted-ca:/usr/local/mdci-files/trusted-ca \
+	\
+	image-prepare:sync-source-files:**:data/os-services-systemd:os-services-systemd \
+	image-install:deploy-sync-files:os-services-systemd:/usr/local/mdci-files/os-services-systemd \
+	\
+	image-prepare:sync-source-files:**:data/sudoers.d:sudoers.d \
+	image-install:deploy-sync-files:sudoers.d:/usr/local/mdci-files/sudoers.d \
+	\
+	image-prepare:sync-source-files:**:data/cron.d:cron.d \
+	image-install:deploy-sync-files:cron.d:/usr/local/mdci-files/cron.d \
+	\
+	image-prepare:sync-source-files:**:data/nftables.conf:nftables.conf \
+	image-install:deploy-sync-files:nftables.conf:/usr/local/mdci-files/nftables.conf \
+	\
+	image-prepare:sync-source-files:**:data/netplan:netplan \
+	image-install:deploy-sync-files:netplan:/usr/local/mdci-files/netplan \
+
+Keywords: \
+	ubuntu \
+	ubuntu-machine \

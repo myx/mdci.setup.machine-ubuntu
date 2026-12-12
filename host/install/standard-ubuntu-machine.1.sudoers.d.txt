@@ -1,0 +1,8 @@
+#!/bin/sh
+
+SUDOERS_PATH="${MDCI_FILES_PATH}/sudoers.d"
+
+if [ -d "${SUDOERS_PATH}" ]; then
+	echo "contracts:sudoers.d: 🔁 syncing files..." >&2
+	rsync -rltOoDi --exclude=README.md --chmod=ug=r,o= --chown=root:root "${SUDOERS_PATH}/" "/etc/sudoers.d/"
+fi

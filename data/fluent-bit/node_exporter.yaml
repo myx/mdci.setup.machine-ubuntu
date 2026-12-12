@@ -1,0 +1,15 @@
+pipeline:
+  inputs:
+    - name: node_exporter_metrics
+      tag: metrics.node_exporter
+      scrape_interval: 15s
+      path.sysfs: /dev/null
+      processors:
+        metrics:
+          - name: metrics_selector
+            action: exclude
+            context: delete_label_value
+            label: mountpoint /tmp/mdsc-deploy-remote-.*
+
+          - name: labels
+            insert: job node

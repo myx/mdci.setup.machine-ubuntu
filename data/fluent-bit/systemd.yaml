@@ -1,0 +1,122 @@
+pipeline:
+  inputs:
+    - name: systemd
+      tag: logs.systemd
+      path: /var/log/journal
+      db: /var/tmp/fluent-bit-state/systemd.db
+      lowercase: true
+      strip_underscores: true
+      threaded: true
+      processors:
+        logs:
+          - name: content_modifier
+            action: rename
+            key: syslog_identifier
+            value: facility
+
+          - name: content_modifier
+            action: insert
+            key: level
+            value: error
+            condition:
+              op: and
+              rules:
+                - field: "$priority"
+                  op: in
+                  value: ["0", "1", "2", "3"]
+
+          - name: content_modifier
+            action: insert
+            key: level
+            value: warn
+            condition:
+              op: and
+              rules:
+                - field: "$priority"
+                  op: in
+                  value: ["4"]
+
+          - name: content_modifier
+            action: insert
+            key: level
+            value: info
+            condition:
+              op: and
+              rules:
+                - field: "$priority"
+                  op: in
+                  value: ["5", "6"]
+
+          - name: content_modifier
+            action: insert
+            key: level
+            value: debug
+            condition:
+              op: and
+              rules:
+                - field: "$priority"
+                  op: in
+                  value: ["7"]
+
+          - name: content_modifier
+            action: insert
+            key: job
+            value: syslog
+
+          - name: record_modifier
+            allowlist_key:
+              - message
+              - facility
+              - level
+              - pid
+              - job
+
+
+  # filters:
+  #   - name: modify
+  #     match: logs.systemd
+  #     condition: key_exists syslog_identifier
+  #     rename: syslog_identifier facility
+
+  #   - name: modify
+  #     match: logs.systemd
+  #     condition: key_does_not_exist facility
+  #     add: facility kernel
+
+  #   - name: modify
+  #     match: logs.systemd
+  #     condition: key_does_not_exist date
+  #     copy: source_realtime_timestamp date
+
+  #   - name: modify
+  #     match: logs.systemd
+  #     condition: key_value_matches priority 0|1|2|3
+  #     add: level error
+
+  #   - name: modify
+  #     match: logs.systemd
+  #     condition: key_value_matches priority 4
+  #     add: level warn
+
+  #   - name: modify
+  #     match: logs.systemd
+  #     condition: key_value_matches priority 5|6
+  #     add: level info
+
+  #   - name: modify
+  #     match: logs.systemd
+  #     condition: key_value_matches priority 7
+  #     add: level debug
+
+  #   - name: modify
+  #     match: logs.systemd
+  #     add: job syslog
+
+  #   - name: record_modifier
+  #     match: logs.systemd
+  #     allowlist_key:
+  #       - message
+  #       - facility
+  #       - level
+  #      - pid
+  #      - job

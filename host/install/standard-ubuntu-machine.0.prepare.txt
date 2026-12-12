@@ -1,0 +1,7 @@
+#!/bin/sh
+
+mkdir -p "$MDCI_FILES_PATH"
+
+if [ "$MDCI_USER" ]; then
+	chown -R $MDCI_USER:$MDCI_USER "$MDCI_FILES_PATH"
+fi

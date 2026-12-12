@@ -1,0 +1,26 @@
+#!/bin/sh
+
+# Note! This script runs after main tasks
+
+# netplan
+NETPLAN_PATH="${MDCI_FILES_PATH}/netplan"
+mkdir -p /etc/netplan
+if [ -d "${NETPLAN_PATH}" ]; then
+	echo "contracts:netplan: 🔁 syncing files..." >&2
+	rsync -rltOoDi --exclude=README.md --chmod=u=rw,go= --chown=root:root "${NETPLAN_PATH}/" "/etc/netplan/"
+fi
+
+# nftables
+NFTABLES_FILE_PATH="${MDCI_FILES_PATH}/nftables.conf/nftables.conf"
+if [ -s "${NFTABLES_FILE_PATH}" ]; then
+	echo "contracts:nftables: 🔁 syncing files..." >&2
+	cp -f ${NFTABLES_FILE_PATH} /etc/nftables.conf
+	chown root:root /etc/nftables.conf
+	chmod u=rw,go=r /etc/nftables.conf
+    systemctl enable nftables.service
+fi
+
+# !! This command won't run as they may break your connection to the server
+# systemctl restart nftables
+# netplan try
+# netplan apply

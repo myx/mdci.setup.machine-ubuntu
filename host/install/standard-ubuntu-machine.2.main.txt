@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -ex
 test `id -u` != 0 && echo 'ERROR: Must be root!' >&2 && exit 1
-which myx.common > /dev/null || ( echo "ERROR: install myx.common first!" >&2 ; exit 1)
 
 timedatectl set-timezone UTC
 
@@ -9,14 +8,6 @@ timedatectl set-timezone UTC
 apt-get update
 apt-get purge -y motd-news-config modemmanager unattended-upgrades
 DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y apt-transport-https bzip2 ca-certificates curl gnupg htop lsb-release sharutils tcpdump telnet unzip wget jq git fzf smartmontools
-
-myx.common install/updates # apt: autoremove, update, dist-upgrade, update-grub/grub-install
-myx.common setup/server # sshd tweaks; install bash,rsync,screen,sudo; myx.common completion for root
-
-# tune TCP Keepalive settings
-myx.common lib/setSysctlConf net.ipv4.tcp_keepalive_time   --shrink 65
-myx.common lib/setSysctlConf net.ipv4.tcp_keepalive_intvl  --shrink 19
-myx.common lib/setSysctlConf net.ipv4.tcp_keepalive_probes --shrink 3
 
 # Disable dynamic motd as it's only causes unnecesary spam on --execute-stdin
 chmod -x /etc/update-motd.d/*

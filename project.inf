@@ -1,12 +1,12 @@
 Name: setup.machine-ubuntu
 Requires: \
-	standard/setup.feature-myx.common \
 	
 
 Provides: \
 	standard/setup.machine-ubuntu \
 	\
 	image-install:exec-update-before:host/install/standard-ubuntu-machine.0.prepare.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.pkg.txt \
 	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.os-commands.txt \
 	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.trusted-ca.txt \
 	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.os-services-systemd.txt \
@@ -14,7 +14,13 @@ Provides: \
 	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.cron.d.txt \
 	image-install:exec-update-before:host/install/standard-ubuntu-machine.1.networking.txt \
 	image-install:exec-update-after:host/install/standard-ubuntu-machine.1.networking.after.txt \
-	image-install:exec-update-before:host/install/standard-ubuntu-machine.2.main.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.2.timezone.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.2.base-packages.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.2.motd.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.2.git.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.2.myx.common.updates.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.2.myx.common.server.txt \
+	image-install:exec-update-before:host/install/standard-ubuntu-machine.2.myx.common.tcp-keepalive.txt \
 	\
 	image-install:context-variable:MDCI_FILES_PATH:define:/usr/local/mdci-files \
 	\

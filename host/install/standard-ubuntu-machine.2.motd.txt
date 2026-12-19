@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -ex
+
+# Disable dynamic motd as it's only causes unnecesary spam on --execute-stdin
+chmod -x /etc/update-motd.d/*
+
+

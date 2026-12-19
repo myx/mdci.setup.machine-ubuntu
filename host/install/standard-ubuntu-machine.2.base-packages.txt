@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -ex
+
+# Remove some garbage & ensure basic tools
+apt-get update
+apt-get purge -y motd-news-config modemmanager unattended-upgrades
+DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y apt-transport-https bzip2 ca-certificates curl gnupg htop lsb-release sharutils tcpdump telnet unzip wget jq git fzf smartmontools
+

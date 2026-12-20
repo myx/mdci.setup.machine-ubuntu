@@ -32,3 +32,9 @@ Maintainer notes for the Ubuntu OS floor. How the packages compose, and the `*` 
 - `2.main.txt` sets the three TCP keepalive values with `myx.common lib/setSysctlConf`.
 - That call applies the value, then persists it with `ReplaceLine` without `--create`. With no `/etc/sysctl.conf` the persist fails, `|| :` hides the failure, and the value is lost at reboot.
 - A host where keepalive must survive a reboot is checked for `/etc/sysctl.conf` first.
+
+## Renamed install fragments
+
+Older entries here name fragments as they were then called.
+
+- `standard-ubuntu-machine.2.main.txt` is now `standard-ubuntu-machine.2.{timezone,base-packages,motd,git}.txt`.
